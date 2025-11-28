@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Student Dashboard</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- Sidebar -->
+<div class="sidebar" id="sidebar">
+    <h2 class="logo">Dashboard</h2>
+    <a href="#">🏠 Home</a>
+    <a href="#">📚 Courses</a>
+    <a href="#">📊 Attendance</a>
+    <a href="#">📝 Exams</a>
+    <a href="#">📄 Assignments</a>
+    <a href="#">⚙ Settings</a>
+</div>
+
+<!-- Main -->
+<div class="main">
+    <div class="navbar">
+        <span class="menu-btn" onclick="toggleSidebar()">☰</span>
+        <h3>Welcome, Student</h3>
+        <img src="https://cdn-icons-png.flaticon.com/512/3135/3135715.png" class="profile">
+    </div>
+
+    <div class="cards">
+        <div class="card">
+            <h4>Total Courses</h4>
+            <p>08</p>
+        </div>
+        <div class="card">
+            <h4>Attendance</h4>
+            <p>92%</p>
+        </div>
+        <div class="card">
+            <h4>Assignments Due</h4>
+            <p>03</p>
+        </div>
+        <div class="card">
+            <h4>Exam Schedule</h4>
+            <p>12 Feb 2025</p>
+        </div>
+    </div>
+
+    <div class="panel">
+        <h3>Attendance Graph</h3>
+        <div class="graph-area">Graph Placeholder</div>
+    </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
+
+function toggleSidebar() {
+  const sidebar = document.getElementById("sidebar");
+  if (sidebar.style.left === "0px") {
+    sidebar.style.left = "-240px";
+  } else {
+    sidebar.style.left = "0px";
+  }
+}
+
+* {
+  margin: 0; padding: 0;
+  box-sizing: border-box;
+  font-family: Arial, sans-serif;
+}
+
+body {
+  display: flex;
+  background: #f2f6ff;
+}
+
+.sidebar {
+  width: 240px;
+  background: #2b3a67;
+  color: #fff;
+  height: 100vh;
+  padding: 20px;
+  position: fixed;
+  transition: 0.3s;
+}
+
+.sidebar .logo {
+  text-align: center;
+  margin-bottom: 25px;
+}
+
+.sidebar a {
+  display: block;
+  color: white;
+  padding: 12px;
+  margin: 5px 0;
+  text-decoration: none;
+  background: rgba(255,255,255,0.1);
+  border-radius: 6px;
+  transition: 0.3s;
+}
+
+.sidebar a:hover {
+  background: rgba(255,255,255,0.3);
+}
+
+.main {
+  margin-left: 240px;
+  width: 100%;
+  padding: 20px;
+}
+
+.navbar {
+  background: white;
+  padding: 12px 20px;
+  border-radius: 8px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.menu-btn {
+  display: none;
+  font-size: 24px;
+  cursor: pointer;
+}
+
+.profile {
+  width: 38px;
+  border-radius: 50%;
+}
+
+.cards {
+  margin-top: 20px;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 15px;
+}
+
+.card {
+  background: white;
+  padding: 25px;
+  border-radius: 8px;
+  text-align: center;
+  font-size: 18px;
+}
+
+.panel {
+  margin-top: 25px;
+  background: white;
+  padding: 25px;
+  border-radius: 8px;
+}
+
+.graph-area {
+  height: 260px;
+  margin-top: 15px;
+  background: #dfe7ff;
+  border-radius: 6px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* Responsive */
+@media (max-width: 900px) {
+  .cards {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 600px) {
+  .sidebar {
+    left: -240px;
+  }
+  .main {
+    margin-left: 0;
+  }
+  .menu-btn {
+    display: block;
+  }
+}
